@@ -75,7 +75,8 @@ class BuildBazelExtension(build_ext.build_ext):
     bazel_argv = [
         'bazel', 'build', ext.bazel_target + '.so',
         '--symlink_prefix=' + os.path.join(self.build_temp, 'bazel-'),
-        '--compilation_mode=' + ('dbg' if self.debug else 'opt')
+        '--compilation_mode=' + ('dbg' if self.debug else 'opt'),
+        '--cxxopt=-std=c++14'
     ]
 
     if IS_WINDOWS:
